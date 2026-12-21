@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Звёздный приют</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.82" y2="1">
+      <stop stop-color="#8056EE"/>
+      <stop offset="1" stop-color="#3437A6"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="31" fill="url(#sky)"/>
+  <path fill="#FFE298" d="M37 6.5C38.8 17.4 40.1 18.9 50 21C40.1 22.8 38.8 24.7 37 35C35.2 24.7 33.9 22.8 24 21C33.9 18.9 35.2 17.4 37 6.5Z"/>
+  <circle cx="17.5" cy="25" r="1.55" fill="#FFF"/>
+  <circle cx="51" cy="29" r="1.2" fill="#FFF"/>
+  <path fill="#B8CBFF" d="M34 40L45.3 31.7Q46.3 31 47.2 32L57.3 43.8Q54 51 46.5 55Z"/>
+  <path fill="#FFF" d="M6.5 43.2L22.5 29Q24.3 27.3 26.1 29.1L49 53Q45.5 55.8 40.8 57.4L24.1 39.7L10.9 50Q8.4 46.9 6.5 43.2Z"/>
+  
+</svg>
