@@ -82,7 +82,21 @@
 ├── 404.html
 ├── 403.html
 ├── css/
+│   └── style.css
 ├── js/
+│   ├── api.js
+│   ├── auth.js
+│   ├── auth-pages.js
+│   ├── booking.js
+│   ├── calendar.js
+│   ├── catalog.js
+│   ├── index.js
+│   ├── moon.js
+│   ├── my-bookings.js
+│   ├── pricing.js
+│   ├── site.js
+│   ├── storage.js
+│   └── ui.js
 ├── media/
 │   ├── images/
 │   └── fonts/
@@ -91,6 +105,13 @@
 │   └── users.json
 └── README.md
 ```
+
+### Тестовые учётные данные
+
+Из файла `data/users.json`:
+
+- **E-mail:** `demo@example.com`
+- **Пароль:** `Star2027`
 
 Внутреннюю структуру каталогов `css/` и `js/` участник определяет самостоятельно с учётом требований задания. Предоставленные материалы и документ задания сохраняются в репозитории.
 
