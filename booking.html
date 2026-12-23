@@ -3,9 +3,96 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Бронирование — Звёздный приют</title>
+  <title>Оформление брони — Звёздный приют</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="media/images/Mylogo.svg">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
 
+  <header class="site-header" data-site-header></header>
+
+  <main id="main-content">
+    <section class="page-intro">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Главная</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <span aria-current="page">Оформление брони</span>
+        </nav>
+        <h1 class="page-intro__title">Оформление брони</h1>
+        <p class="page-intro__desc">Проверьте выбранные площадки, укажите контактный телефон и подтвердите заявку.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="state-box" data-drafts-empty hidden>
+          <svg class="state-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <h2 class="state-box__title">Список черновиков пуст</h2>
+          <p class="state-box__desc">Выберите площадку и даты в каталоге, чтобы добавить первую ночь наблюдений.</p>
+          <a class="btn btn--primary" href="catalog.html">Перейти в каталог</a>
+        </div>
+
+        <div class="booking-layout" data-booking-layout hidden>
+          <div class="stack" data-drafts-list></div>
+
+          <aside class="checkout-panel" aria-label="Итоговое оформление">
+            <h2 style="font-size:1.375rem;margin-bottom:1rem;">Подтверждение заявки</h2>
+            <div class="form-alert" data-conflict-error role="alert" hidden style="margin-bottom:1rem;"></div>
+
+            <form class="stack" data-checkout-form>
+              <div class="field">
+                <label class="field__label" for="checkout-phone">Контактный телефон</label>
+                <input class="input tabular" type="tel" id="checkout-phone" name="phone" required placeholder="+7 900 000-00-00">
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="checkout-comment">Комментарий (необязательно)</label>
+                <textarea class="textarea" id="checkout-comment" name="comment" placeholder="Пожелания по заезду или оборудованию"></textarea>
+              </div>
+
+              <div class="booking-summary">
+                <div class="booking-summary__row booking-summary__row--total" style="border-top:0;margin-top:0;padding-top:0;">
+                  <span>Итого</span>
+                  <span data-checkout-total>0 ₽</span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--full btn--lg">Оформить бронь</button>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="dialog" id="confirm-booking-dialog" aria-labelledby="confirm-booking-title">
+    <div class="dialog__header">
+      <h2 class="dialog__title" id="confirm-booking-title">Подтверждение бронирования</h2>
+      <button type="button" class="dialog__close" data-dialog-close aria-label="Закрыть">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="dialog__body">
+      <div data-confirm-body></div>
+      <div data-booking-result hidden style="margin-top:1rem;"></div>
+    </div>
+    <div class="dialog__footer">
+      <button type="button" class="btn btn--secondary" data-dialog-close>Закрыть</button>
+      <button type="button" class="btn btn--primary" data-confirm-submit>Подтвердить</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__bottom" style="padding-top:0;">
+        <span>© 2027 «Звёздный приют».</span>
+        <a href="my-bookings.html">Мои брони</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/booking.js"></script>
 </body>
 </html>

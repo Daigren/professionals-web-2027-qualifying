@@ -4,8 +4,192 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Площадка — Звёздный приют</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="media/images/Mylogo.svg">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
 
+  <header class="site-header" data-site-header></header>
+
+  <main id="main-content">
+    <section class="section section--tight">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Главная</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <a href="catalog.html">Каталог площадок</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <span aria-current="page" data-crumb-title>Загрузка…</span>
+        </nav>
+
+        <div class="site-header-info">
+          <div>
+            <h1 data-site-title style="margin-bottom:0.25rem;">Загрузка площадки…</h1>
+            <p class="muted" data-site-region style="margin:0;"></p>
+          </div>
+          <span class="badge" data-site-bortle>—</span>
+        </div>
+
+        <div class="gallery-grid" data-site-gallery aria-label="Фотографии площадки"></div>
+
+        <div class="site-layout">
+          <div>
+            <section class="site-section" style="border-top:0;padding-top:0;">
+              <h2>Описание</h2>
+              <p data-site-description></p>
+            </section>
+
+            <section class="site-section">
+              <h2>Характеристики</h2>
+              <table class="data-table specs-table">
+                <tbody data-site-specs></tbody>
+              </table>
+            </section>
+
+            <section class="site-section">
+              <h2>Оборудование</h2>
+              <table class="data-table equipment-table">
+                <thead>
+                  <tr>
+                    <th>Телескоп</th>
+                    <th>Апертура</th>
+                    <th>Фокусное расстояние</th>
+                    <th>Аренда</th>
+                  </tr>
+                </thead>
+                <tbody data-site-equipment></tbody>
+              </table>
+            </section>
+
+            <section class="site-section">
+              <h2>Что видно в этом сезоне</h2>
+              <div class="tabs">
+                <input class="tabs__radio" type="radio" name="season" id="tab-spring" checked>
+                <input class="tabs__radio" type="radio" name="season" id="tab-summer">
+                <input class="tabs__radio" type="radio" name="season" id="tab-autumn">
+                <div class="tabs__list" role="tablist" aria-label="Сезоны наблюдений">
+                  <label class="tabs__tab" for="tab-spring">Весна</label>
+                  <label class="tabs__tab" for="tab-summer">Лето</label>
+                  <label class="tabs__tab" for="tab-autumn">Осень и зима</label>
+                </div>
+                <div class="tabs__panels">
+                  <div class="tabs__panel" data-panel="spring">
+                    <ul class="season-list" data-season="spring"></ul>
+                  </div>
+                  <div class="tabs__panel" data-panel="summer">
+                    <ul class="season-list" data-season="summer"></ul>
+                  </div>
+                  <div class="tabs__panel" data-panel="autumn">
+                    <ul class="season-list" data-season="autumn_winter"></ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="site-section">
+              <h2>Календарь доступности и фазы Луны</h2>
+              <p class="muted" style="font-size:0.875rem;">Выберите дату заезда и дату выезда двумя щелчками. Ночи с освещённостью Луны до 10% помечены как новолуние.</p>
+              <div class="calendar" data-lunar-calendar></div>
+            </section>
+          </div>
+
+          <aside class="booking-aside" id="booking" aria-label="Бронирование площадки">
+            <div class="booking-aside__price">
+              <span class="booking-aside__amount" data-aside-price>—</span>
+              <span class="muted">/ ночь</span>
+            </div>
+
+            <form class="stack" data-booking-form novalidate>
+              <div class="form-alert" data-booking-error role="alert" hidden></div>
+
+              <div class="field">
+                <label class="field__label" for="book-checkin">Дата заезда</label>
+                <input class="input tabular" type="date" id="book-checkin" name="checkIn" required>
+              </div>
+
+              <div class="grid grid--2" style="gap:0.75rem;">
+                <div class="field">
+                  <label class="field__label" for="book-nights">Количество ночей</label>
+                  <input class="input tabular" type="number" id="book-nights" name="nights" min="1" max="7" value="1" required>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="book-guests">Количество гостей</label>
+                  <input class="input tabular" type="number" id="book-guests" name="guests" min="1" value="1" required>
+                </div>
+              </div>
+              <p class="field__hint" data-guests-hint style="margin:0;"></p>
+
+              <fieldset class="filters-fieldset">
+                <legend>Дополнительные услуги</legend>
+                <label class="check">
+                  <input type="checkbox" id="extra-telescope" name="telescope">
+                  <span data-telescope-label>Аренда телескопа</span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" id="extra-guide" name="guide">
+                  <span data-guide-label>Гид-астроном</span>
+                </label>
+                <label class="check">
+                  <input type="checkbox" id="extra-transfer" name="transfer">
+                  <span data-transfer-label>Трансфер</span>
+                </label>
+              </fieldset>
+
+              <div class="booking-summary" data-booking-summary aria-live="polite"></div>
+
+              <button type="submit" class="btn btn--primary btn--full btn--lg">Добавить в бронь</button>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="dialog dialog--lightbox" id="lightbox-dialog" aria-label="Просмотр фотографии">
+    <div class="dialog__header">
+      <h2 class="dialog__title">Фотография площадки</h2>
+      <button type="button" class="dialog__close" data-dialog-close aria-label="Закрыть">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <img class="lightbox__img" id="lightbox-image" src="media/images/sedlo.jpg" alt="">
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="brand" href="index.html">
+            <img class="brand__logo" src="media/images/Mylogo.svg" alt="Звёздный приют" width="34" height="34">
+            <span class="brand__text">
+              <span class="brand__name">Звёздный приют</span>
+              <span class="brand__tagline">Ночи под тёмным небом</span>
+            </span>
+          </a>
+        </div>
+        <div>
+          <h3 class="site-footer__title">Навигация</h3>
+          <ul class="site-footer__list">
+            <li><a href="catalog.html">Каталог площадок</a></li>
+            <li><a href="my-bookings.html">Мои брони</a></li>
+            <li><a href="ui-kit.html">Справочник компонентов</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__title">Контакты</h3>
+          <ul class="site-footer__list">
+            <li><a href="mailto:hello@star-shelter.local">hello@star-shelter.local</a></li>
+            <li><a href="tel:+78005553535">+7 800 555-35-35</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2027 «Звёздный приют».</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/site.js"></script>
 </body>
 </html>

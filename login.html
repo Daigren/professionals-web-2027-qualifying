@@ -4,8 +4,55 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Вход — Звёздный приют</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="media/images/Mylogo.svg">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
 
+  <header class="site-header" data-site-header></header>
+
+  <main id="main-content" class="auth-section">
+    <div class="container" style="display:flex;justify-content:center;">
+      <section class="auth-card" aria-labelledby="login-title">
+        <h1 class="auth-card__title" id="login-title">Вход</h1>
+        <p class="auth-card__desc">Войдите, чтобы оформлять брони и просматривать свои поездки.</p>
+
+        <div class="form-alert form-alert--success" data-form-info role="status" hidden style="margin-bottom:1rem;"></div>
+        <div class="form-alert" data-form-error role="alert" hidden style="margin-bottom:1rem;"></div>
+
+        <form class="stack" data-login-form novalidate>
+          <div class="field">
+            <label class="field__label" for="login-email">E-mail</label>
+            <input class="input" type="email" id="login-email" name="email" placeholder="demo@example.com" required autocomplete="email">
+            <span class="field__error" id="login-email-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="login-password">Пароль</label>
+            <input class="input" type="password" id="login-password" name="password" placeholder="Введите пароль" required autocomplete="current-password">
+            <span class="field__error" id="login-password-error" role="alert"></span>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full btn--lg">Войти</button>
+        </form>
+
+        <p class="auth-card__footer">
+          Нет аккаунта? <a href="registration.html">Регистрация</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__bottom" style="padding-top:0;">
+        <span>© 2027 «Звёздный приют».</span>
+        <a href="index.html">На главную</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/auth-pages.js"></script>
 </body>
 </html>

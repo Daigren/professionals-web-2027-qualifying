@@ -4,8 +4,74 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Регистрация — Звёздный приют</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="media/images/Mylogo.svg">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
 
+  <header class="site-header" data-site-header></header>
+
+  <main id="main-content" class="auth-section">
+    <div class="container" style="display:flex;justify-content:center;">
+      <section class="auth-card" aria-labelledby="reg-title">
+        <h1 class="auth-card__title" id="reg-title">Регистрация</h1>
+        <p class="auth-card__desc">Создайте аккаунт, чтобы сохранять черновики и управлять бронированиями.</p>
+
+        <form class="stack" data-register-form novalidate>
+          <div class="field">
+            <label class="field__label" for="reg-name">Имя</label>
+            <input class="input" type="text" id="reg-name" name="name" placeholder="Анна" required minlength="2" autocomplete="given-name">
+            <span class="field__error" id="reg-name-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="reg-email">E-mail</label>
+            <input class="input" type="email" id="reg-email" name="email" placeholder="you@example.com" required autocomplete="email">
+            <span class="field__error" id="reg-email-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="reg-phone">Телефон</label>
+            <input class="input tabular" type="tel" id="reg-phone" name="phone" placeholder="+7 900 123-45-67" required pattern="^\+7 \d{3} \d{3}-\d{2}-\d{2}$" autocomplete="tel">
+            <span class="field__hint">Формат: +7 XXX XXX-XX-XX</span>
+            <span class="field__error" id="reg-phone-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="reg-password">Пароль</label>
+            <input class="input" type="password" id="reg-password" name="password" placeholder="Минимум 3 символа" required minlength="3" autocomplete="new-password">
+            <span class="field__hint">Минимум 3 символа: строчная буква, заглавная буква и цифра.</span>
+            <span class="field__error" id="reg-password-error" role="alert"></span>
+          </div>
+
+          <div class="field">
+            <label class="check">
+              <input type="checkbox" id="reg-rules" name="rules" required>
+              <span>Я согласен с правилами площадки и бережного отношения к тёмному небу</span>
+            </label>
+            <span class="field__error" id="reg-rules-error" role="alert"></span>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full btn--lg">Зарегистрироваться</button>
+        </form>
+
+        <p class="auth-card__footer">
+          Уже есть аккаунт? <a href="login.html">Войти</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__bottom" style="padding-top:0;">
+        <span>© 2027 «Звёздный приют».</span>
+        <a href="index.html">На главную</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/auth-pages.js"></script>
 </body>
 </html>

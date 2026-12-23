@@ -4,8 +4,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>404 — Страница не найдена</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="media/images/Mylogo.svg">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
 
+  <header class="site-header" data-site-header></header>
+
+  <main id="main-content" class="container error-page">
+    <div class="error-page__code" aria-hidden="true">404</div>
+    <h1 class="error-page__title">Страница не найдена</h1>
+    <p class="error-page__desc">Кажется, эта точка на карте неба не существует или была перемещена.</p>
+    <div class="row">
+      <a class="btn btn--primary btn--lg" href="index.html">На главную</a>
+      <a class="btn btn--secondary btn--lg" href="catalog.html">В каталог площадок</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__bottom" style="padding-top:0;">
+        <span>© 2027 «Звёздный приют».</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initShell } from "./js/ui.js";
+    initShell();
+  </script>
 </body>
 </html>

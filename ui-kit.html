@@ -3,9 +3,277 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UI Kit — Звёздный приют</title>
+  <title>Ui-kit</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="media/images/Mylogo.svg">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
 
+  <header class="site-header" data-site-header></header>
+
+  <main id="main-content">
+    <section class="page-intro">
+      <div class="container">
+
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Главная</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <span aria-current="page">Справочник компонентов</span>
+        </nav>
+        
+        <h1 class="page-intro__title">Справочник компонентов (UI Kit)</h1>
+        <p class="page-intro__desc">Повторно используемые элементы дизайн-системы «Звёздного приюта» и их состояния.</p>
+      
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container stack stack--lg">
+
+        
+        <section class="uikit-block" aria-labelledby="uk-buttons">
+          <h2 class="uikit-block__title" id="uk-buttons">Кнопки</h2>
+          <div class="uikit-row">
+            <span class="uikit-label">Основная</span>
+            <button type="button" class="btn btn--primary">Обычное</button>
+            <button type="button" class="btn btn--primary is-hover">Hover</button>
+            <button type="button" class="btn btn--primary is-focus">Focus</button>
+            <button type="button" class="btn btn--primary is-active">Active</button>
+            <button type="button" class="btn btn--primary" disabled>Disabled</button>
+
+          </div>
+          <div class="uikit-row">
+            
+            <span class="uikit-label">Второстепенная</span>
+            <button type="button" class="btn btn--secondary">Обычное</button>
+            <button type="button" class="btn btn--secondary is-hover">Hover</button>
+            <button type="button" class="btn btn--secondary is-focus">Focus</button>
+            <button type="button" class="btn btn--secondary is-active">Active</button>
+            <button type="button" class="btn btn--secondary" disabled>Disabled</button>
+          
+          </div>
+          <div class="uikit-row">
+          
+            <span class="uikit-label">Текстовая</span>
+          
+            <button type="button" class="btn btn--ghost">Обычное</button>
+          
+            <button type="button" class="btn btn--ghost is-hover">Hover</button>
+          
+            <button type="button" class="btn btn--ghost is-focus">Focus</button>
+          
+            <button type="button" class="btn btn--ghost is-active">Active</button>
+          
+            <button type="button" class="btn btn--ghost" disabled>Disabled</button>
+          
+          </div>
+          <div class="uikit-row">
+            <span class="uikit-label">Опасная</span>
+            <button type="button" class="btn btn--danger">Обычное</button>
+            <button type="button" class="btn btn--danger is-hover">Hover</button>
+            <button type="button" class="btn btn--danger is-focus">Focus</button>
+            <button type="button" class="btn btn--danger is-active">Active</button>
+            <button type="button" class="btn btn--danger" disabled>Disabled</button>
+          </div>
+        </section>
+
+        
+        <section class="uikit-block" aria-labelledby="uk-inputs">
+          <h2 class="uikit-block__title" id="uk-inputs">Поля ввода, списки, флажки и переключатели</h2>
+          <div class="grid grid--3">
+            <div class="field">
+              <label class="field__label" for="uk-in-default">Обычное поле</label>
+              <input class="input" id="uk-in-default" type="text" placeholder="Введите значение">
+            </div>
+            <div class="field">
+              <label class="field__label" for="uk-in-focus">Фокус</label>
+              <input class="input is-focus" id="uk-in-focus" type="text" value="Обсерватория «Седло»">
+            </div>
+            <div class="field">
+              <label class="field__label" for="uk-in-valid">Корректное значение</label>
+              <input class="input is-valid" id="uk-in-valid" type="email" value="demo@example.com">
+            </div>
+            <div class="field">
+              <label class="field__label" for="uk-in-invalid">Ошибка</label>
+              <input class="input is-invalid" id="uk-in-invalid" type="email" value="bad-email" aria-invalid="true" aria-describedby="uk-in-err">
+              <span class="field__error" id="uk-in-err">Введите корректный адрес e-mail.</span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="uk-in-disabled">Недоступно</label>
+              <input class="input" id="uk-in-disabled" type="text" value="Поле отключено" disabled>
+            </div>
+            <div class="field">
+              <label class="field__label" for="uk-select">Список</label>
+              <select class="select" id="uk-select">
+                <option>Бортль 1 — идеально тёмное</option>
+                <option>Бортль 2 — тёмное</option>
+                <option>Бортль 3 — сельское</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="uikit-row" style="margin-top:1.5rem;">
+            <label class="check"><input type="checkbox" checked><span>Флажок включён</span></label>
+            <label class="check"><input type="checkbox"><span>Флажок выключен</span></label>
+            <label class="check check--disabled"><input type="checkbox" disabled><span>Недоступен</span></label>
+            <label class="switch">
+              <input class="switch__input" type="checkbox" checked>
+              <span class="switch__track"></span>
+              <span>Переключатель вкл.</span>
+            </label>
+            <label class="switch">
+              <input class="switch__input" type="checkbox" disabled>
+              <span class="switch__track"></span>
+              <span>Переключатель выкл.</span>
+            </label>
+          </div>
+        </section>
+
+        
+        <section class="uikit-block" aria-labelledby="uk-badges">
+          <h2 class="uikit-block__title" id="uk-badges">Бейджи шкалы Бортля и статусов брони</h2>
+          <div class="uikit-row">
+            <span class="uikit-label">Шкала Бортля</span>
+            <span class="badge badge--bortle-1">Бортль 1</span>
+            <span class="badge badge--bortle-2">Бортль 2</span>
+            <span class="badge badge--bortle-3">Бортль 3</span>
+            <span class="badge badge--bortle-4">Бортль 4</span>
+            <span class="badge badge--bortle-5">Бортль 5</span>
+          </div>
+          <div class="uikit-row">
+            <span class="uikit-label">Статусы брони</span>
+            <span class="badge badge--pending">Ожидает подтверждения</span>
+            <span class="badge badge--confirmed">Подтверждена</span>
+            <span class="badge badge--cancelled">Отменена</span>
+            <span class="badge badge--completed">Завершена</span>
+          </div>
+        </section>
+
+        
+        <section class="uikit-block" aria-labelledby="uk-toasts">
+          <h2 class="uikit-block__title" id="uk-toasts">Уведомления (toast)</h2>
+          <div class="stack stack--sm" style="max-width:420px;">
+            <div class="toast toast--success" role="status">
+              <svg class="toast__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span class="toast__text">Площадка добавлена в черновик брони.</span>
+            </div>
+            <div class="toast toast--error" role="alert">
+              <svg class="toast__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+              <span class="toast__text">Выбранный диапазон включает занятую ночь.</span>
+            </div>
+            <div class="toast toast--info" role="status">
+              <svg class="toast__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <span class="toast__text">Фильтры сброшены к значениям по умолчанию.</span>
+            </div>
+          </div>
+        </section>
+
+        
+        <section class="uikit-block" aria-labelledby="uk-states">
+          <h2 class="uikit-block__title" id="uk-states">Состояния списков</h2>
+          <div class="grid grid--3">
+            <div class="state-box">
+              <div class="spinner" aria-hidden="true"></div>
+              <h3 class="state-box__title">Загрузка</h3>
+              <p class="state-box__desc">Получаем список астрономических площадок…</p>
+            </div>
+            <div class="state-box">
+              <svg class="state-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <h3 class="state-box__title">Пустой результат</h3>
+              <p class="state-box__desc">По заданным фильтрам ничего не найдено.</p>
+            </div>
+            <div class="state-box state-box--error">
+              <svg class="state-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+              <h3 class="state-box__title">Ошибка загрузки</h3>
+              <p class="state-box__desc">Не удалось загрузить данные.</p>
+              <button type="button" class="btn btn--primary btn--sm">Повторить</button>
+            </div>
+          </div>
+        </section>
+
+        
+        <section class="uikit-block" aria-labelledby="uk-calendar">
+          <h2 class="uikit-block__title" id="uk-calendar">Календарная сетка месяца (7 колонок)</h2>
+          <div class="calendar" style="max-width:520px;">
+            <div class="calendar__weekdays" aria-hidden="true">
+              <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+            </div>
+            <div class="calendar__grid">
+              <button type="button" class="cal-day cal-day--past" disabled>
+                <span class="cal-day__num">1</span>
+                <svg class="cal-day__moon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#222a3a" stroke="#7c879c" stroke-width="1.2"/></svg>
+              </button>
+              <button type="button" class="cal-day cal-day--today">
+                <span class="cal-day__num">2</span>
+                <svg class="cal-day__moon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#1a2233" stroke="#9aa5b8" stroke-width="1"/><path d="M12 3A9 9 0 0 1 12 21A4 9 0 0 1 12 3Z" fill="#e8d49a"/></svg>
+              </button>
+              <button type="button" class="cal-day">
+                <span class="cal-day__num">3</span>
+                <svg class="cal-day__moon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#e5e5e5" stroke="#ffffff" stroke-width="1"/></svg>
+              </button>
+              <button type="button" class="cal-day cal-day--booked" disabled>
+                <span class="cal-day__num">4</span>
+                <svg class="cal-day__moon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#1a2233" stroke="#e06c58" stroke-width="1"/></svg>
+              </button>
+              <button type="button" class="cal-day cal-day--new-moon">
+                <span class="cal-day__num">5</span>
+                <svg class="cal-day__moon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#111111" stroke="#06b6d4" stroke-width="1.6"/></svg>
+              </button>
+              <button type="button" class="cal-day cal-day--selected">
+                <span class="cal-day__num">6</span>
+                <svg class="cal-day__moon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#171e2d" stroke="#14120c" stroke-width="1.6"/></svg>
+              </button>
+              <button type="button" class="cal-day cal-day--in-range">
+                <span class="cal-day__num">7</span>
+                <svg class="cal-day__moon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#1a2233" stroke="#9aa5b8" stroke-width="1"/><path d="M12 3A9 9 0 0 1 12 21A3 9 0 0 0 12 3Z" fill="#e8d49a"/></svg>
+              </button>
+            </div>
+            <div class="calendar__legend">
+              <span class="legend-item"><span class="legend-swatch"></span>Обычный</span>
+              <span class="legend-item"><span class="legend-swatch legend-swatch--new-moon"></span>Новолуние</span>
+              <span class="legend-item"><span class="legend-swatch legend-swatch--selected"></span>Выбранная</span>
+              <span class="legend-item"><span class="legend-swatch legend-swatch--booked"></span>Занятая</span>
+            </div>
+          </div>
+        </section>
+
+        
+        <section class="uikit-block" aria-labelledby="uk-dialog">
+          <h2 class="uikit-block__title" id="uk-dialog">Модальное окно (dialog)</h2>
+          <dialog class="dialog dialog--static" open aria-label="Пример модального окна">
+            <div class="dialog__header">
+              <h3 class="dialog__title">Подтверждение действия</h3>
+              <button type="button" class="dialog__close" aria-label="Закрыть">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <div class="dialog__body">
+              <p style="margin:0;">Вы уверены, что хотите подтвердить бронирование площадки «Обсерватория „Седло“»?</p>
+            </div>
+            <div class="dialog__footer">
+              <button type="button" class="btn btn--secondary">Отмена</button>
+              <button type="button" class="btn btn--primary">Подтвердить</button>
+            </div>
+          </dialog>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__bottom" style="padding-top:0;">
+        <span>© 2027 «Звёздный приют». Справочник компонентов.</span>
+        <a href="index.html">На главную</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initShell } from "./js/ui.js";
+    initShell();
+  </script>
 </body>
 </html>

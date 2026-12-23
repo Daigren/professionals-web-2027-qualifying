@@ -4,8 +4,41 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>403 — Доступ запрещён</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="media/images/Mylogo.svg">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
 
+  <header class="site-header" data-site-header></header>
+
+  <main id="main-content" class="container error-page">
+    <div class="error-page__code" aria-hidden="true">403</div>
+    <h1 class="error-page__title">Доступ запрещён</h1>
+    <p class="error-page__desc">Эта страница доступна только авторизованным пользователям. Войдите в аккаунт или вернитесь на главную.</p>
+    <div class="row">
+      <a class="btn btn--primary btn--lg" href="login.html" data-login-link>Войти</a>
+      <a class="btn btn--secondary btn--lg" href="index.html">На главную</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__bottom" style="padding-top:0;">
+        <span>2027 «Звёздный приют».</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initShell } from "./js/ui.js";
+    initShell();
+    const params = new URLSearchParams(window.location.search);
+    const ret = params.get("return");
+    if (ret && !ret.startsWith("http")) {
+      const link = document.querySelector("[data-login-link]");
+      if (link) link.href = `login.html?return=${encodeURIComponent(ret)}`;
+    }
+  </script>
 </body>
 </html>

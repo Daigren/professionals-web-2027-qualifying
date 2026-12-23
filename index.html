@@ -3,9 +3,208 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Звёздный приют</title>
+  <title>Звёздный приют — бронирование ночей наблюдений за небом</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="media/images/Mylogo.svg">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
 
+  <header class="site-header" data-site-header></header>
+
+  <main id="main-content">
+    <section class="hero" aria-label="Главный экран">
+      <div class="hero__media" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 768px)" srcset="media/images/hero-night-960.jpg">
+          <img src="media/images/hero-night.jpg" alt="" width="1920" height="1080">
+        </picture>
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+      <svg class="hero__stars" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle class="hero__star" cx="120" cy="95" r="1.6"/>
+        <circle class="hero__star hero__star--2" cx="260" cy="180" r="1.1"/>
+        <circle class="hero__star hero__star--gold hero__star--3" cx="410" cy="80" r="2"/>
+        <circle class="hero__star hero__star--4" cx="560" cy="145" r="1.3"/>
+        <circle class="hero__star hero__star--2" cx="690" cy="65" r="1.5"/>
+        <circle class="hero__star hero__star--gold" cx="820" cy="120" r="1.9"/>
+        <circle class="hero__star hero__star--3" cx="940" cy="90" r="1.2"/>
+        <circle class="hero__star hero__star--4" cx="1070" cy="175" r="1.7"/>
+        <circle class="hero__star" cx="980" cy="260" r="1.3"/>
+        <circle class="hero__star hero__star--2" cx="760" cy="240" r="1.1"/>
+        <circle class="hero__star hero__star--3" cx="1130" cy="70" r="1.4"/>
+        <circle class="hero__star hero__star--4" cx="330" cy="260" r="1"/>
+        <circle class="hero__star hero__star--gold hero__star--2" cx="885" cy="215" r="1.4"/>
+        <circle class="hero__star" cx="620" cy="295" r="1.2"/>
+        <circle class="hero__star hero__star--3" cx="1040" cy="340" r="1.1"/>
+      </svg>
+
+      <div class="container hero__content">
+        <h1 class="hero__title">Ночи под по-настоящему тёмным небом</h1>
+        <p class="hero__subtitle">
+          Бронируйте удалённые астрономические площадки вдали от городской засветки: выбирайте класс неба по шкале Бортля, планируйте поездку по фазам Луны и арендуйте телескоп.
+        </p>
+        <div class="row">
+          <a class="btn btn--primary btn--lg" href="catalog.html">Выбрать площадку</a>
+          <a class="btn btn--secondary btn--lg" href="#how-it-works">Как это работает</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-label="Ближайшее новолуние">
+      <div class="container">
+        <div class="moon-banner" data-moon-banner>
+          <div class="spinner" aria-hidden="true"></div>
+          <p class="moon-banner__desc">Расчёт ближайшего новолуния…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="popular-heading">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <h2 id="popular-heading">Популярные площадки</h2>
+            <p>Локации с самым стабильным астроклиматом и удобной инфраструктурой.</p>
+          </div>
+          <a class="btn btn--secondary btn--sm" href="catalog.html">Все площадки</a>
+        </div>
+        <div class="grid grid--3" data-popular-sites></div>
+      </div>
+    </section>
+
+    <section class="section section--bordered" id="how-it-works" aria-labelledby="steps-heading">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <h2 id="steps-heading">Как это работает</h2>
+            <p>От выбора тёмного неба до готового маршрута — три простых шага.</p>
+          </div>
+        </div>
+        <ol class="steps-list">
+          <li class="step-card">
+            <h3 class="step-card__title">Выбор площадки</h3>
+            <p class="step-card__text">Сравните класс неба по шкале Бортля, высоту, регион и наличие телескопов в аренду.</p>
+          </li>
+          <li class="step-card">
+            <h3 class="step-card__title">Выбор дат</h3>
+            <p class="step-card__text">Подберите свободные ночи в календаре с подсказками фаз Луны и расчётом стоимости на лету.</p>
+          </li>
+          <li class="step-card">
+            <h3 class="step-card__title">Бронь</h3>
+            <p class="step-card__text">Добавьте дополнительные услуги, подтвердите заявку и отслеживайте статус в личном кабинете.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--bordered" aria-labelledby="sky-objects-heading">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <h2 id="sky-objects-heading">Что можно увидеть</h2>
+            <p>Небесные объекты, которые раскрываются вдали от городских огней.</p>
+          </div>
+        </div>
+        <div class="grid grid--4">
+          <article class="sky-card">
+            <img class="sky-card__img" src="media/images/milky-way.jpg" alt="Млечный Путь" width="600" height="450" loading="lazy">
+            <div class="sky-card__body">
+              <h3 class="sky-card__title">Млечный Путь</h3>
+              <p class="sky-card__desc">Тёмные пылевые рукава и ядро галактики над южным горизонтом.</p>
+            </div>
+          </article>
+          <article class="sky-card">
+            <img class="sky-card__img" src="media/images/andromeda.jpg" alt="Галактика Андромеды" width="600" height="450" loading="lazy">
+            <div class="sky-card__body">
+              <h3 class="sky-card__title">Галактика Андромеды</h3>
+              <p class="sky-card__desc">Соседняя спиральная галактика M31, заметная невооружённым глазом.</p>
+            </div>
+          </article>
+          <article class="sky-card">
+            <img class="sky-card__img" src="media/images/orion.jpg" alt="Туманность Ориона" width="600" height="450" loading="lazy">
+            <div class="sky-card__body">
+              <h3 class="sky-card__title">Туманность Ориона</h3>
+              <p class="sky-card__desc">Область звездообразования M42, эффектная даже в небольшой рефрактор.</p>
+            </div>
+          </article>
+          <article class="sky-card">
+            <img class="sky-card__img" src="media/images/pleiades.jpg" alt="Скопление Плеяды" width="600" height="450" loading="lazy">
+            <div class="sky-card__body">
+              <h3 class="sky-card__title">Плеяды</h3>
+              <p class="sky-card__desc">Яркое рассеянное звёздное скопление M45 с голубыми туманностями.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="brand" href="index.html">
+            <img class="brand__logo" src="media/images/Mylogo.svg" alt="Звёздный приют" width="34" height="34">
+            <span class="brand__text">
+              <span class="brand__name">Звёздный приют</span>
+              <span class="brand__tagline">Ночи под тёмным небом</span>
+            </span>
+          </a>
+          <p class="muted" style="margin-top:0.75rem;font-size:0.875rem;">
+            Сервис бронирования астрономических площадок для любителей неба, астрофотографов и семейных поездок.
+          </p>
+        </div>
+        <div>
+          <h3 class="site-footer__title">Навигация</h3>
+          <ul class="site-footer__list">
+            <li><a href="catalog.html">Каталог площадок</a></li>
+            <li><a href="index.html#how-it-works">Как это работает</a></li>
+            <li><a href="my-bookings.html">Мои брони</a></li>
+            <li><a href="ui-kit.html">Справочник компонентов</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__title">Контакты</h3>
+          <ul class="site-footer__list">
+            <li><a href="mailto:hello@star-shelter.local">hello@star-shelter.local</a></li>
+            <li><a href="tel:+78005553535">+7 800 555-35-35</a></li>
+            <li class="muted" style="font-size:0.875rem;">Ежедневно с 10:00 до 22:00 МСК</li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2027 «Звёздный приют». Учебный прототип.</span>
+        <span>Без внешних библиотек и серверной части.</span>
+      </div>
+    </div>
+  </footer>
+
+  <template id="site-card-template">
+    <article class="site-card">
+      <div class="site-card__media">
+        <img class="site-card__img" data-field="image" src="media/images/sedlo.jpg" alt="" width="640" height="400" loading="lazy">
+      </div>
+      <div class="site-card__body">
+        <div class="site-card__region" data-field="region"></div>
+        <h3 class="site-card__title" data-field="title"></h3>
+        <div class="site-card__meta">
+          <span class="site-card__meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+            <span data-field="altitude"></span>
+          </span>
+        </div>
+        <div class="site-card__footer">
+          <span class="site-card__price" data-field="price"></span>
+          <div class="site-card__actions">
+            <a class="btn btn--secondary btn--sm" data-field="details" href="site.html">Подробнее</a>
+            <a class="btn btn--primary btn--sm" data-field="book" href="site.html#booking">Забронировать</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script type="module" src="js/index.js"></script>
 </body>
 </html>

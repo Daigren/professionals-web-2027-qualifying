@@ -4,8 +4,120 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Каталог площадок — Звёздный приют</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/svg+xml" href="media/images/Mylogo.svg">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
 
+  <header class="site-header" data-site-header></header>
+
+  <main id="main-content">
+    <section class="page-intro">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="index.html">Главная</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <span aria-current="page">Каталог площадок</span>
+        </nav>
+        <h1 class="page-intro__title">Каталог площадок</h1>
+        <p class="page-intro__desc">Выберите площадку для наблюдений за ночным небом.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <p class="catalog-count" data-catalog-count aria-live="polite">Загрузка площадок…</p>
+        </div>
+
+        <div class="skeleton-grid" data-state-loading aria-label="Загрузка списка">
+          <div class="skeleton-card"><div class="skeleton skeleton--media"></div><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--line"></div></div>
+          <div class="skeleton-card"><div class="skeleton skeleton--media"></div><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--line"></div></div>
+          <div class="skeleton-card"><div class="skeleton skeleton--media"></div><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--line"></div></div>
+          <div class="skeleton-card"><div class="skeleton skeleton--media"></div><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--line"></div></div>
+          <div class="skeleton-card"><div class="skeleton skeleton--media"></div><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--line"></div></div>
+          <div class="skeleton-card"><div class="skeleton skeleton--media"></div><div class="skeleton skeleton--line skeleton--short"></div><div class="skeleton skeleton--line"></div></div>
+        </div>
+
+        <div class="state-box" data-state-empty hidden>
+          <svg class="state-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <h2 class="state-box__title">Площадок пока нет</h2>
+          <p class="state-box__desc">Список площадок пуст. Попробуйте обновить страницу позже.</p>
+        </div>
+
+        <div class="state-box state-box--error" data-state-error hidden>
+          <svg class="state-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <h2 class="state-box__title">Ошибка загрузки каталога</h2>
+          <p class="state-box__desc">Не удалось получить список астрономических площадок. Проверьте соединение и повторите попытку.</p>
+          <button type="button" class="btn btn--primary" data-retry-btn>Повторить</button>
+        </div>
+
+        <div class="grid grid--3" data-catalog-grid hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="brand" href="index.html">
+            <img class="brand__logo" src="media/images/Mylogo.svg" alt="Звёздный приют" width="34" height="34">
+            <span class="brand__text">
+              <span class="brand__name">Звёздный приют</span>
+              <span class="brand__tagline">Ночи под тёмным небом</span>
+            </span>
+          </a>
+        </div>
+        <div>
+          <h3 class="site-footer__title">Навигация</h3>
+          <ul class="site-footer__list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="index.html#how-it-works">Как это работает</a></li>
+            <li><a href="my-bookings.html">Мои брони</a></li>
+            <li><a href="ui-kit.html">Справочник компонентов</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__title">Контакты</h3>
+          <ul class="site-footer__list">
+            <li><a href="mailto:hello@star-shelter.local">hello@star-shelter.local</a></li>
+            <li><a href="tel:+78005553535">+7 800 555-35-35</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2027 «Звёздный приют».</span>
+      </div>
+    </div>
+  </footer>
+
+  <template id="site-card-template">
+    <article class="site-card">
+      <div class="site-card__media">
+        <img class="site-card__img" data-field="image" src="media/images/sedlo.jpg" alt="" width="640" height="400" loading="lazy">
+      </div>
+      <div class="site-card__body">
+        <div class="site-card__region" data-field="region"></div>
+        <h3 class="site-card__title" data-field="title"></h3>
+        <div class="site-card__meta">
+          <span class="site-card__meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+            <span data-field="altitude"></span>
+          </span>
+        </div>
+        <div class="site-card__footer">
+          <span class="site-card__price" data-field="price"></span>
+          <div class="site-card__actions">
+            <a class="btn btn--secondary btn--sm" data-field="details" href="site.html">Подробнее</a>
+            <a class="btn btn--primary btn--sm" data-field="book" href="site.html#booking">Забронировать</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script type="module" src="js/catalog.js"></script>
 </body>
 </html>
