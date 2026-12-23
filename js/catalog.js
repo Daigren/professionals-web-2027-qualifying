@@ -45,6 +45,10 @@ function renderSites(sites) {
     img.src = site.image;
     img.alt = `${site.title}, ${site.region}`;
 
+    const badge = node.querySelector("[data-field='bortle']");
+    badge.textContent = `Бортль ${site.bortle}`;
+    badge.className = `badge badge--bortle-${site.bortle} site-card__badge`;
+
     node.querySelector("[data-field='region']").textContent = `${site.region} · ${getTypeLabel(site.type)}`;
     node.querySelector("[data-field='title']").textContent = site.title;
     node.querySelector("[data-field='altitude']").textContent = `${site.altitude} м`;

@@ -61,25 +61,25 @@
   --color-info: #a3a3a3;
   --color-info-soft: rgba(255, 255, 255, 0.08);
 
-  --bortle-1-bg: rgba(6, 182, 212, 0.14);
-  --bortle-1-fg: #22d3ee;
-  --bortle-1-bd: #06b6d4;
+  --bortle-1-bg: rgba(0, 0, 0, 0.86);
+  --bortle-1-fg: #ffffff;
+  --bortle-1-bd: #ffffff;
 
-  --bortle-2-bg: rgba(16, 185, 129, 0.12);
-  --bortle-2-fg: #34d399;
-  --bortle-2-bd: #10b981;
+  --bortle-2-bg: rgba(0, 0, 0, 0.86);
+  --bortle-2-fg: #ffffff;
+  --bortle-2-bd: #ffffff;
 
-  --bortle-3-bg: rgba(255, 255, 255, 0.08);
-  --bortle-3-fg: #e5e5e5;
-  --bortle-3-bd: #636363;
+  --bortle-3-bg: rgba(0, 0, 0, 0.86);
+  --bortle-3-fg: #ffffff;
+  --bortle-3-bd: #ffffff;
 
-  --bortle-4-bg: rgba(245, 158, 11, 0.12);
-  --bortle-4-fg: #fbbf24;
-  --bortle-4-bd: #d97706;
+  --bortle-4-bg: rgba(0, 0, 0, 0.86);
+  --bortle-4-fg: #ffffff;
+  --bortle-4-bd: #ffffff;
 
-  --bortle-5-bg: rgba(239, 68, 68, 0.12);
-  --bortle-5-fg: #f87171;
-  --bortle-5-bd: #ef4444;
+  --bortle-5-bg: rgba(0, 0, 0, 0.86);
+  --bortle-5-fg: #ffffff;
+  --bortle-5-bd: #ffffff;
 
   --font-display: "Manrope", "Segoe UI", system-ui, sans-serif;
   --font-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -209,11 +209,55 @@ img {
   height: auto;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
+h1 {
+  margin: 0 0 var(--space-3);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2 {
+  margin: 0 0 var(--space-3);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h3 {
+  margin: 0 0 var(--space-3);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h4
+{
+  margin: 0 0 var(--space-3);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h5 
+{
+  margin: 0 0 var(--space-3);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
 h6 {
   margin: 0 0 var(--space-3);
   color: var(--text-primary);
@@ -225,9 +269,19 @@ h6 {
 }
 
 h1 { font-size: var(--text-3xl); }
-h2 { font-size: var(--text-2xl); }
-h3 { font-size: var(--text-xl); }
-h4 { font-size: var(--text-lg); }
+
+h2 { 
+  font-size: var(--text-2xl); 
+}
+
+h3 { 
+  font-size: var(--text-xl); 
+}
+
+h4 { 
+  font-size: var(--text-lg); 
+ }
+
 
 p {
   margin: 0 0 var(--space-4);
